@@ -3,12 +3,17 @@ import Home from "./pages/home";
 import ProductCard from "./components/productcard";
 import AddCar from "./components/add-car";
 import { useState } from "react";
+import Formulario from "./components/formulario";
 
 function App() {
   const [listCar, setListCar] = useState([]);
 
   const addItem = (name, price) => {
     setListCar([...listCar, { name, price }]);
+  };
+  /*remover item*/
+  const removeItem = (index) => {
+    setListCar(listCar.filter((_, i) => i !== index));
   };
 
   const productsFet = [
@@ -45,7 +50,7 @@ function App() {
   return (
     <>
       <Home />
-      <AddCar listCar={listCar} />
+      <AddCar listCar={listCar} onRemove={removeItem} />
       <div className="products">
         <h2>Featured Products</h2>
         <br />
@@ -97,7 +102,60 @@ function App() {
               onAdd={addItem}
             />
           </div>
+          <br /> <br />
+          <div className="principals">
+            <ProductCard
+              image="https://www.gazetadigital.com.br/storage/webdisco/2025/11/27/1200x900/3ba3cf2673e533013a479b3b47d434c7.jpg"
+              name="Camisa Seleção Brasileira Original"
+              price={"469,80"}
+              discount="5% OFF no PIX"
+              onAdd={addItem}
+            />
+            <ProductCard
+              image="https://images.tcdn.com.br/img/img_prod/1227304/cadeira_gamer_e_escritorio_xt_racer_platinum_w_marrom_couro_premium_legitimo_563_4_cf5dfa4f00463128ac2761e619a06c65.png"
+              name="Cadeira Gamer Couro Premium Legítimo"
+              price={"1.199,00"}
+              discount="5% OFF no PIX"
+              onAdd={addItem}
+            />
+            <ProductCard
+              image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrxt1JCri_bedbhuLM3zpYJ7sGdSqNgjVO5g&s"
+              name="Mouse PAD Gamer Redragon P001"
+              price={"79,90"}
+              discount="5% OFF no PIX"
+              onAdd={addItem}
+            />
+            <ProductCard
+              image="https://media.pichau.com.br/media/catalog/product/cache/2f958555330323e505eba7ce930bdf27/t/g/tgt-brr-bk015.jpg"
+              name="Mesa Gamer TGT"
+              price={"599,00"}
+              discount="5% OFF no PIX"
+              onAdd={addItem}
+            />
+            <ProductCard
+              image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKy1a6lWZXHDmqd6JBGXh70UGLjn4xoVOcRg&s"
+              name="Mouse Furiouas Pro Wireless"
+              price={"99,00"}
+              discount="5% OFF no PIX"
+              onAdd={addItem}
+            />
+            <ProductCard
+              image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3twD1yOnHvfVzlOAEmNiGhDV_LXasLNR3jw&s"
+              name="Chuteira Umbro Medusae III Pro Fg"
+              price={"669,79"}
+              discount="5% OFF no PIX"
+              onAdd={addItem}
+            />
+            <ProductCard
+              image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT73A8zZuKbvkpW2uuBhZzbgpxc0c-SD65U3w&s"
+              name="Raquete de Tênis Wilson Pro Staff 97L"
+              price={"399,00"}
+              discount="5% OFF no PIX"
+              onAdd={addItem}
+            />
+          </div>
         </div>
+        <Formulario />
       </div>
     </>
   );

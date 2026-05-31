@@ -111,7 +111,7 @@ body {
   position: fixed;
   right: 0;
   border: none;
-
+  overflow-y: auto; /* rolagem vertical */
   color: black;
   min-width: 15%;
   max-width: 20%;
@@ -132,4 +132,35 @@ body {
 }
 .check-item {
   margin-right: 10px;
+}
+.principals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(200px, 1fr)); /* layout responsivo */
+  grid-template-rows: 3fr; /* altura automática */
+  row-gap: 20px; /* espaço entre os cards */
+}
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  padding-left: 0px;
+  width: 50%;
+  input,
+  textarea {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  button {
+    padding: 10px;
+    border: none;
+    background-color: green;
+    color: white;
+    cursor: pointer; /* mãozinha */
+    border-radius: 5px;
+  }
+}
+.formTitle {
+  margin-top: 20px;
 }
