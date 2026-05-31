@@ -1,15 +1,11 @@
 import "../App.css";
 
-function ProductCard({ image, name, price, discount }) {
+function ProductCard({ image, name, price, discount, onAdd }) {
   return (
     <>
       <div className="card">
         <div className="image-container">
-          <img
-            src={image}
-            alt="Produto"
-            className="product-image"
-          />
+          <img src={image} alt="Produto" className="product-image" />
         </div>
         <div className="card-content">
           <div className="product-info">
@@ -20,7 +16,9 @@ function ProductCard({ image, name, price, discount }) {
               <span className="discount">{discount}</span>
             </p>{" "}
           </div>
-          <button className="add-to-cart">Adicionar ao Carrinho</button>
+          <button className="add-to-cart" onClick={() => onAdd?.(name, price)}>
+            Adicionar ao Carrinho
+          </button>
         </div>
       </div>
     </>

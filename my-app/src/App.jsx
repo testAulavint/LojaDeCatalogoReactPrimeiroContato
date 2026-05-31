@@ -2,8 +2,15 @@ import "./App.css";
 import Home from "./pages/home";
 import ProductCard from "./components/productcard";
 import AddCar from "./components/add-car";
+import { useState } from "react";
 
 function App() {
+  const [listCar, setListCar] = useState([]);
+
+  const addItem = (name, price) => {
+    setListCar([...listCar, { name, price }]);
+  };
+
   const productsFet = [
     {
       image:
@@ -38,7 +45,7 @@ function App() {
   return (
     <>
       <Home />
-      <AddCar />
+      <AddCar listCar={listCar} />
       <div className="products">
         <h2>Featured Products</h2>
         <br />
@@ -51,6 +58,7 @@ function App() {
                 name={e.name}
                 price={e.price}
                 discount={e.discount}
+                onAdd={addItem}
               />
             ))}
 
@@ -65,24 +73,28 @@ function App() {
               name="Gabinete Gamer Redragon Dark Avenger Preto e Vermelho"
               price={"399,90"}
               discount="5% OFF no PIX"
+              onAdd={addItem}
             />
             <ProductCard
               image="https://images.tcdn.com.br/img/img_prod/374123/teclado_magnetico_gamer_fidd_usb_rgb_60_switch_pink_magnetico_abnt2_black_white_k683bw_rgb_pt_redrag_42921_1_e9099aaf4699d1528875a6faad793368.jpg"
               name="Teclado Mágico Gamer Fidd USB RGB"
               price={"269,90"}
               discount="5% OFF no PIX"
+              onAdd={addItem}
             />
             <ProductCard
               image="https://images.tcdn.com.br/img/img_prod/1298816/xbox_series_s_1tb_preto_233_1_b1762d9fe1a725a1d6490b34be52ad34.png"
               name="Xbox Series S 1TB Preto"
               price={"2.399,00"}
               discount="5% OFF no PIX"
+              onAdd={addItem}
             />
             <ProductCard
               image="https://http2.mlstatic.com/D_Q_NP_2X_697824-CBT110457626435_042026-T.webp"
               name="Ball World Cup FIFA 2010 Adidas Jabulani"
               price={"3.859,00"}
               discount="5% OFF no PIX"
+              onAdd={addItem}
             />
           </div>
         </div>
